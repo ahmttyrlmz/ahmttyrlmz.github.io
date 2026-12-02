@@ -20,3 +20,7 @@ GitHub Pages, main branch, root directory. No separate project Pages sites are r
 `python -m unittest discover -s labs/morphology/tests -v`
 
 The repository also checks internal links and scripts. Real browser and external CDN behavior still require manual smoke testing.
+
+## Attribution
+
+See [NOTICE](NOTICE.txt) and [LICENSE](LICENSE). Project cards use illustrative example flows rather than fabricated screenshots. Verified source CI links refer to specific historical runs, not a guarantee of future builds. AI-assisted development is disclosed on the homepage.

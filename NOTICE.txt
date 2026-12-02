@@ -1,0 +1,7 @@
+Copyright (c) 2026 Ahmet Yorulmaz.
+
+Source code and associated documentation are distributed under the license in each repository. The MIT License permits reuse, modification and redistribution, including commercial use, provided the required copyright and permission notices are preserved.
+
+This notice does not change existing licenses or revoke previously granted permissions. Third-party components remain subject to their respective licenses. Do not imply affiliation, authorship or endorsement that is not accurate. The portfolio name and visual identity identify this site; any separate rights are reserved only to the extent permitted by applicable law and existing license grants.
+
+The website contains educational software and AI-assisted development work. No claim is made that every component was independently written by the portfolio owner.
