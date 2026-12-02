@@ -7,7 +7,9 @@ permissions:
   contents: read
 jobs:
   chromium:
-    runs-on: ubuntu-latest
+    # Keep the OS compatible with the pinned Playwright browser build.
+    # ubuntu-latest moved to 26.04 before Playwright 1.51.1 supported it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

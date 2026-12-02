@@ -1,0 +1,10 @@
+{
+  "name": "ahmet-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "dev": "python3 scripts/serve.py",
+    "build": "python3 scripts/build_catalog.py",
+    "test": "node --test scripts/catalog.test.cjs labs/algorithms/engine.test.js labs/applications/model.test.js labs/search/engine.test.js labs/compression/engine.test.js labs/proverbs/api.test.js apps/recall/core.test.mjs apps/ledger/core.test.mjs"
+  }
+}

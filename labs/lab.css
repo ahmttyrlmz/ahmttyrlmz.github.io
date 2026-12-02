@@ -1,0 +1,29 @@
+/* Shared interaction layer for the portfolio's original labs. */
+main, .panel, .row > *, article { min-width: 0; }
+main { overflow-wrap: anywhere; }
+button, input:not([type=checkbox]), select, textarea { min-height: 44px; }
+input, select, textarea { font-size: 1rem; }
+input[type=checkbox] { width: 20px; height: 20px; vertical-align: middle; }
+label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #b06b00; outline-offset: 3px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+pre { width: 100%; max-width: 100%; }
+.table-scroll, .grid-scroll { width: 100%; max-width: 100%; overflow: auto; border-radius: 8px; }
+.table-scroll table { min-width: 340px; }
+.grid-scroll { border: 1px solid #bccbd5; padding: 8px; max-height: 580px; }
+#grid { width: max-content; max-width: none; }
+#grid button.cell { min-width: 44px; width: 44px; min-height: 44px; height: 44px; font-size: 14px; }
+.grid-hint { color: #4f6273; }
+.storage-notice { padding: 14px 16px; border: 1px solid #bc813b; background: #fff7e7; border-radius: 8px; }
+.storage-notice[hidden], [hidden] { display: none !important; }
+.storage-notice p { margin: 0 0 8px; }
+.lab-status { min-height: 1.6em; }
+@media (max-width: 540px) {
+  main { padding: 24px 16px; }
+  .panel, article { padding: 16px; }
+  .row { gap: 8px; }
+  .row > * { flex-basis: 100%; }
+  nav { gap: 8px; margin-bottom: 20px; }
+  .grid-scroll { max-height: 480px; }
+}

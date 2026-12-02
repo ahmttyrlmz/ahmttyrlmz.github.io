@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test labs/algorithms/engine.test.js labs/applications/model.test.js labs/search/engine.test.js labs/compression/engine.test.js labs/proverbs/api.test.js
+      - run: npm test
+      - run: python scripts/build_catalog.py && git diff --exit-code -- projects.html
       - run: python -m unittest discover -s labs/morphology/tests -v
       - run: python scripts/check_links.py

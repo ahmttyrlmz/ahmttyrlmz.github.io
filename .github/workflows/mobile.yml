@@ -1,0 +1,38 @@
+name: Mobile app checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apps:
+    name: Apps (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify application models
+        run: node --test apps/recall/core.test.mjs apps/ledger/core.test.mjs
+      - name: Install browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.51.1
+      - name: Install browser and OS dependencies
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check desktop and touch layouts, backups, and offline data
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node scripts/apps-browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-app-screenshots-${{ matrix.browser }}
+          path: screenshots/mobile-apps/
+          if-no-files-found: warn
+          retention-days: 14

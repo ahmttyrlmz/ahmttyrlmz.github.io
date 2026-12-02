@@ -13,6 +13,7 @@ function render(){
 }
 function rebuild(){index=buildIndex(docs);render()}
 $('q').oninput=$('mode').onchange=render;
-$('add').onsubmit=e=>{e.preventDefault();docs.push({id:crypto.randomUUID(),title:$('title').value.trim(),text:$('text').value.trim()});e.target.reset();rebuild()};
-$('reset').onclick=()=>{docs=[...sample];rebuild()};
-fetch('sample.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()}).then(v=>{sample=v;docs=[...v];rebuild()}).catch(()=>{$('stats').textContent='Sample unavailable. Add your own document.'});
+$('add').onsubmit=e=>{e.preventDefault();const title=$('title').value.trim(),text=$('text').value.trim();if(!title||!text){$('add-status').textContent='Enter a nonblank title and document text.';return}docs.push({id:crypto.randomUUID(),title,text});e.target.reset();$('add-status').textContent='Document indexed for this session.';rebuild()};
+$('reset').onclick=()=>{if(docs.some(d=>!sample.some(s=>s.id===d.id))&&!confirm('Discard your added documents and restore the sample collection?'))return;docs=[...sample];$('add-status').textContent='Sample collection restored.';rebuild()};
+for(const control of $('add').elements)control.disabled=true;
+fetch('sample.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()}).then(v=>{sample=v;docs=[...v];rebuild()}).catch(()=>{$('stats').textContent='Sample unavailable. Add your own document.'}).finally(()=>{for(const control of $('add').elements)control.disabled=false;$('reset').disabled=!sample.length});

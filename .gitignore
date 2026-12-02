@@ -1,0 +1,8 @@
+node_modules/
+screenshots/
+__pycache__/
+*.pyc
+.openai/
+.DS_Store
+
+_qa.html
