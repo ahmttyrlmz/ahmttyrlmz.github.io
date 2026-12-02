@@ -1,0 +1,18 @@
+name: Portfolio checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test labs/algorithms/engine.test.js labs/applications/model.test.js labs/search/engine.test.js labs/compression/engine.test.js labs/proverbs/api.test.js
+      - run: python -m unittest discover -s labs/morphology/tests -v
+      - run: python scripts/check_links.py

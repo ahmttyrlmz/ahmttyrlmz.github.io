@@ -1,27 +1,22 @@
-# Personal Portfolio
+# Interactive Portfolio
 
-A lightweight directory of educational software projects, language tools and algorithm demonstrations.
+One static website hosting all browser labs under `labs/`. Each imported lab records its upstream revision in `SOURCE.md` and retains relevant license files. API responses are a local simulation using the bundled dataset; the networking lab contains simulated reports and a real same-origin HTTP request check. Neither pretends to run the native backend.
 
-## Run locally
+## Local preview
 
 ```sh
 python -m http.server 8000
 ```
-
-Open http://localhost:8000.
+Open http://localhost:8000. Morphology requires internet access for Pyodide.
 
 ## Deployment
 
-In Settings → Pages select Deploy from a branch, main, / (root). Confirm the deployment succeeds before sharing the URL.
+GitHub Pages, main branch, root directory. No separate project Pages sites are required. Check the deployment and public URL after each release.
 
-## Limitations
+## Tests
 
-Project links depend on successful Pages deployments. The site does not host a FastAPI service.
+`node --test labs/algorithms/engine.test.js labs/applications/model.test.js labs/search/engine.test.js labs/compression/engine.test.js labs/proverbs/api.test.js`
 
-## Manual smoke check
+`python -m unittest discover -s labs/morphology/tests -v`
 
-Check navigation to each project after deployment.
-
-## License
-
-[MIT](LICENSE).
+The repository also checks internal links and scripts. Real browser and external CDN behavior still require manual smoke testing.
