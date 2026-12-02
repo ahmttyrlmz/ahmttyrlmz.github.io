@@ -1,6 +1,6 @@
 # Interactive Portfolio
 
-One static website hosting all browser labs under `labs/`. Each imported lab records its upstream revision in `SOURCE.md` and retains relevant license files. API responses are a local simulation using the bundled dataset; the networking lab contains simulated reports and a real same-origin HTTP request check. Neither pretends to run the native backend.
+A two-page portfolio: `index.html` introduces the author and links to public profiles; `projects.html` contains a searchable, filterable catalog of all browser labs under `labs/`. Each imported lab records its upstream revision in `SOURCE.md` and retains relevant license files. API responses are a local simulation using the bundled dataset; the networking lab contains simulated reports and a real same-origin HTTP request check. Neither pretends to run the native backend.
 
 ## Local preview
 
