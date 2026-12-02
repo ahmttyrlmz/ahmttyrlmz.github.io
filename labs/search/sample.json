@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "title": "Graph search",
+    "text": "Breadth-first search explores a graph layer by layer and finds shortest paths in unweighted graphs."
+  },
+  {
+    "id": "2",
+    "title": "Turkish morphology",
+    "text": "Türkçe ekler ünlü uyumu ve ünsüz değişimi kurallarını izler."
+  },
+  {
+    "id": "3",
+    "title": "Lossless compression",
+    "text": "Huffman coding assigns shorter bit sequences to frequent symbols."
+  },
+  {
+    "id": "4",
+    "title": "Information retrieval",
+    "text": "An inverted index maps terms to documents. BM25 ranks search results by term frequency and document length."
+  },
+  {
+    "id": "5",
+    "title": "University applications",
+    "text": "Students track application deadlines, transcripts and scholarship requirements."
+  },
+  {
+    "id": "6",
+    "title": "A* pathfinding",
+    "text": "A* search uses a heuristic to guide graph traversal toward a goal."
+  }
+]

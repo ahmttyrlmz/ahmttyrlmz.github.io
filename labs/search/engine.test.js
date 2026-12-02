@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {tokenize,buildIndex,search}=require('./engine');
+const docs=[{id:1,title:'Türkçe',text:'ekler ve ünlü uyumu'},{id:2,title:'Graph search',text:'graph graph search'},{id:3,title:'Graph',text:'graph'}];
+test('Turkish and ASCII normalization',()=>assert.deepEqual(tokenize('İŞIK Türkçe'),['isik','turkce']));
+test('inverted index counts repeated tokens',()=>assert.equal(buildIndex(docs).postings.get('graph').get(2),3));
+test('search matches Turkish text',()=>assert.equal(search(buildIndex(docs),'turkce')[0].id,1));
+test('unknown and empty queries',()=>{assert.deepEqual(search(buildIndex(docs),'xyz'),[]);assert.deepEqual(search(buildIndex(docs),''),[])});
+test('ranking and limit',()=>{for(const mode of ['bm25','tfidf']){const r=search(buildIndex(docs),'graph search',{mode});assert.equal(r[0].id,2);assert.ok(r[0].score>=r[1].score);assert.equal(search(buildIndex(docs),'graph',{mode,limit:1}).length,1)}});
+test('duplicate document ids rejected',()=>assert.throws(()=>buildIndex([docs[0],docs[0]])));
+test('empty index',()=>assert.deepEqual(search(buildIndex([]),'word'),[]));
