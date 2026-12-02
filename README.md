@@ -8,8 +8,8 @@ A two-page personal portfolio and a shared home for runnable software. The first
 
 | Application | Live demo | Source | Main engineering work |
 | --- | --- | --- | --- |
-| Recall Studio | [Open app](https://ahmttyrlmz.github.io/apps/recall/) | [Repository](https://github.com/ahmttyrlmz/1) | Spaced review scheduling, deck/card management, transactional IndexedDB, portable backups, scoped offline shell |
-| Pocket Ledger | [Open app](https://ahmttyrlmz.github.io/apps/ledger/) | [Repository](https://github.com/ahmttyrlmz/2) | Exact integer monetary arithmetic, monthly/category budgets, validated restore, safe CSV, transactional persistence |
+| Recall Studio | [Open app](https://ahmttyrlmz.github.io/apps/recall/) | [Repository](https://github.com/ahmttyrlmz/recall-studio) | Spaced review scheduling, deck/card management, transactional IndexedDB, portable backups, scoped offline shell |
+| Pocket Ledger | [Open app](https://ahmttyrlmz.github.io/apps/ledger/) | [Repository](https://github.com/ahmttyrlmz/pocket-ledger) | Exact integer monetary arithmetic, monthly/category budgets, validated restore, safe CSV, transactional persistence |
 
 These are installable progressive web apps, not App Store or Google Play releases. They run without third-party scripts or accounts. Visit each online once and let its offline setup complete before relying on it without a connection. Installation options depend on the browser. Data is local to the browser profile: exports are the way to transfer it or keep an independent backup. The apps do not sync between devices.
 
