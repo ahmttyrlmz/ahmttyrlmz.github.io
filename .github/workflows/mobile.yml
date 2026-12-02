@@ -22,7 +22,7 @@ jobs:
       - name: Verify application models
         run: node --test apps/recall/core.test.mjs apps/ledger/core.test.mjs
       - name: Install browser test dependency
-        run: npm install --no-save --no-package-lock playwright@1.51.1
+        run: npm install --no-save --no-package-lock playwright@1.64.0
       - name: Install browser and OS dependencies
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Check desktop and touch layouts, backups, and offline data

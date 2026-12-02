@@ -23,6 +23,33 @@ const server = http.createServer(async (request, response) => {
     response.end(content);
   } catch { response.writeHead(404, {'Content-Type': 'text/plain'}); response.end('Not found'); }
 });
+let serverPort;
+
+async function startOrigin(port = serverPort || 0) {
+  if (server.listening) return;
+  await new Promise((resolve, reject) => {
+    const fail = error => reject(error);
+    server.once('error', fail);
+    server.listen(port, '127.0.0.1', () => {server.off('error', fail); resolve();});
+  });
+  serverPort = server.address().port;
+}
+async function stopOrigin() {
+  if (!server.listening) return;
+  server.closeAllConnections();
+  await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+}
+async function setOutage(context, offline) {
+  // Playwright >= 1.64 includes the WebKit SW offline-navigation fix:
+  // https://github.com/microsoft/playwright/pull/42894
+  await context.setOffline(offline);
+}
+async function verifyOutage(page, origin) {
+  assert.equal(await page.evaluate(async url => {
+    try { await fetch(url, {cache: 'no-store'}); return false; } catch { return true; }
+  }, origin + '/__uncached_network_probe__?time=' + Date.now()), true, 'An uncached network request unexpectedly succeeded during outage');
+  await contains(page, '#connection', 'Offline');
+}
 
 async function contains(page, selector, text) {
   await page.waitForFunction(({selector, text}) => document.querySelector(selector)?.textContent.includes(text), {selector, text});
@@ -118,10 +145,10 @@ async function recall(page, context, origin, screenshotDir) {
   await exactText(page, '#stat-reviews', '1 review');
 
   await waitForWorker(page, origin, route);
-  await context.setOffline(true);
+  await setOutage(context, true);
   await page.reload({waitUntil: 'domcontentloaded'});
   await page.locator('#today-decks .deck-tile').first().waitFor({state: 'attached'});
-  await contains(page, '#connection', 'Offline');
+  await verifyOutage(page, origin);
   await exactText(page, '#stat-reviews', '1 review');
   await page.locator('.bottom-nav [data-view=library]').click();
   await page.locator('#new-card').click();
@@ -136,8 +163,21 @@ async function recall(page, context, origin, screenshotDir) {
   await page.locator('.bottom-nav [data-view=today]').click();
   await noOverflow(page, 'Recall offline home');
   await page.screenshot({path: path.join(screenshotDir, 'recall-offline.png'), fullPage: true});
-  await context.setOffline(false);
+  await setOutage(context, false);
   return originalCards + 2;
+}
+
+async function fillLedgerEntry(page, type, amount, note) {
+  await page.locator('[data-add]:visible').first().click();
+  await page.locator(`[data-type=${type}]`).click();
+  await page.locator('#entry-amount').fill(amount);
+  await page.locator('#entry-category').selectOption(type === 'income' ? 'Other' : 'Food');
+  await page.locator('#entry-note').fill(note);
+}
+async function addLedgerEntry(page, type, amount, note) {
+  await fillLedgerEntry(page, type, amount, note);
+  await page.locator('#save-entry').click();
+  await page.locator('#entry-dialog').waitFor({state: 'hidden'});
 }
 
 async function ledger(page, context, origin, screenshotDir) {
@@ -147,15 +187,7 @@ async function ledger(page, context, origin, screenshotDir) {
   assert.equal(await page.locator('#persistent-error').isVisible(), false);
   await exactText(page, '#balance', '€0.00');
 
-  const add = async (type, amount, note) => {
-    await page.locator('[data-add]:visible').first().click();
-    await page.locator(`[data-type=${type}]`).click();
-    await page.locator('#entry-amount').fill(amount);
-    await page.locator('#entry-category').selectOption(type === 'income' ? 'Other' : 'Food');
-    await page.locator('#entry-note').fill(note);
-    await page.locator('#save-entry').click();
-    await page.locator('#entry-dialog').waitFor({state: 'hidden'});
-  };
+  const add = (type, amount, note) => addLedgerEntry(page, type, amount, note);
   await add('income', '100.00', 'Browser test allowance');
   await add('expense', '12.10', 'Browser test lunch');
   await add('expense', '7.20', 'Browser test groceries');
@@ -194,10 +226,10 @@ async function ledger(page, context, origin, screenshotDir) {
   await exactText(page, '#balance', '€80.70');
 
   await waitForWorker(page, origin, route);
-  await context.setOffline(true);
+  await setOutage(context, true);
   await page.reload({waitUntil: 'domcontentloaded'});
   await contains(page, '#save-state', 'Saved on this device');
-  await contains(page, '#connection', 'Offline');
+  await verifyOutage(page, origin);
   await exactText(page, '#balance', '€80.70');
   await add('expense', '0.20', 'Created while offline');
   await page.reload({waitUntil: 'domcontentloaded'});
@@ -213,9 +245,45 @@ async function ledger(page, context, origin, screenshotDir) {
   // Leave offline to verify the other app's cache survived this app's activation.
 }
 
+async function ledgerConcurrentTabs(context, origin, screenshotDir, errors) {
+  const first = await context.newPage();
+  const second = await context.newPage();
+  first.setDefaultTimeout(15000); second.setDefaultTimeout(15000);
+  recordErrors(first, errors); recordErrors(second, errors);
+  try {
+    await open(first, origin, '/apps/ledger/');
+    await contains(first, '#save-state', 'Saved on this device');
+    await first.locator('.view-nav [data-view=data]').click();
+    const before = await downloadJSON(first, () => first.locator('#export-json').click());
+    await open(second, origin, '/apps/ledger/');
+    await contains(second, '#save-state', 'Saved on this device');
+    await addLedgerEntry(second, 'expense', '1.00', 'Saved in a second tab');
+
+    // Tab A still displays the old revision. Its backup must nevertheless read
+    // the database's newest committed snapshot, including Tab B's transaction.
+    const latest = await downloadJSON(first, () => first.locator('#export-json').click());
+    assert.equal(latest.transactions.length, before.transactions.length + 1);
+    assert.ok(latest.transactions.some(item => item.note === 'Saved in a second tab' && item.amountMinor === 100));
+    assert.deepEqual(latest.budgets, before.budgets);
+
+    // Exporting must not silently refresh Tab A's write revision. Otherwise an
+    // old draft could delete Tab B's new entry when it submits an older array.
+    await first.locator('.view-nav [data-view=overview]').click();
+    await fillLedgerEntry(first, 'expense', '0.25', 'Stale draft must be rejected');
+    await first.locator('#save-entry').click();
+    await contains(first, '#entry-error', 'changed in another tab');
+    assert.equal(await first.locator('#entry-dialog').isVisible(), true);
+    await first.screenshot({path: path.join(screenshotDir, 'ledger-stale-tab.png'), fullPage: true});
+    await first.locator('#close-entry').click();
+    await first.locator('.view-nav [data-view=data]').click();
+    const afterRejectedWrite = await downloadJSON(first, () => first.locator('#export-json').click());
+    assert.deepEqual(afterRejectedWrite, latest, 'A stale tab overwrote the newer committed ledger');
+  } finally { await first.close(); await second.close(); }
+}
+
 async function main() {
-  await new Promise((resolve, reject) => {server.once('error', reject); server.listen(0, '127.0.0.1', resolve);});
-  const origin = `http://127.0.0.1:${server.address().port}`;
+  await startOrigin();
+  const origin = `http://127.0.0.1:${serverPort}`;
   let browser;
   try {
     browser = await browserType.launch({headless: true});
@@ -235,9 +303,11 @@ async function main() {
         await open(page, origin, '/apps/recall/');
         await exactText(page, '#stat-cards', `${cards} cards`);
         await exactText(page, '#stat-reviews', '1 review');
-        await contains(page, '#connection', 'Offline');
+        await verifyOutage(page, origin);
+        await setOutage(context, false);
+        await ledgerConcurrentTabs(context, origin, screenshotDir, errors);
         assert.deepEqual(errors, [], 'Unexpected browser errors');
-        console.log(`${browserName} ${mode}: both apps passed create, persistence, backup validation, and offline read/write checks.`);
+        console.log(`${browserName} ${mode}: both apps passed create, persistence, backup validation, and offline read/write checks (device offline emulation); stale-tab export and write protection passed.`);
       } catch (error) {
         await page.screenshot({path: path.join(screenshotDir, 'failure.png'), fullPage: true}).catch(() => {});
         throw error;
@@ -245,8 +315,7 @@ async function main() {
     }
   } finally {
     if (browser) await browser.close();
-    server.closeAllConnections();
-    await new Promise(resolve => server.close(resolve));
+    await stopOrigin();
   }
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});
