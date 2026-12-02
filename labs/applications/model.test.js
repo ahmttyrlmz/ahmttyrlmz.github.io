@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {daysUntil,validateRecords}=require('./model');
+const sample={id:'1',university:'Example',program:'CS',country:'Hungary',deadline:'2028-02-29',status:'Planning',docs:['Transcript'],notes:''};
+test('valid record',()=>assert.deepEqual(validateRecords([sample]),[sample]));
+test('reject duplicate ID',()=>assert.throws(()=>validateRecords([sample,sample])));
+test('reject invalid date',()=>assert.throws(()=>validateRecords([{...sample,deadline:'2027-02-29'}])));
+test('reject invalid status',()=>assert.throws(()=>validateRecords([{...sample,status:'Other'}])));
+test('reject invalid checklist',()=>assert.throws(()=>validateRecords([{...sample,docs:['Unknown']}])));
+test('reject blank required fields',()=>assert.throws(()=>validateRecords([{...sample,university:'  '}])));
+test('calendar days across DST',()=>assert.equal(daysUntil('2027-03-29','2027-03-27'),2));
+test('past deadlines',()=>assert.equal(daysUntil('2027-01-01','2027-01-02'),-1));
