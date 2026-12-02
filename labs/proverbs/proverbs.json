@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "turkish": "Damlaya damlaya göl olur.",
+    "literal": "Drop by drop, a lake is formed.",
+    "english_equivalent": "Little drops make an ocean.",
+    "meaning": "Small efforts or savings add up to something large over time.",
+    "tags": ["patience", "money"]
+  },
+  {
+    "id": 2,
+    "turkish": "Sakla samanı, gelir zamanı.",
+    "literal": "Keep the straw; its time will come.",
+    "english_equivalent": "Waste not, want not.",
+    "meaning": "Something that seems useless today may be needed in the future.",
+    "tags": ["money", "wisdom"]
+  },
+  {
+    "id": 3,
+    "turkish": "Acele işe şeytan karışır.",
+    "literal": "The devil interferes in hasty work.",
+    "english_equivalent": "Haste makes waste.",
+    "meaning": "Work done in a hurry is likely to go wrong.",
+    "tags": ["patience", "work"]
+  },
+  {
+    "id": 4,
+    "turkish": "Bugünün işini yarına bırakma.",
+    "literal": "Do not leave today's work for tomorrow.",
+    "english_equivalent": "Never put off till tomorrow what you can do today.",
+    "meaning": "Do not postpone tasks that can be completed now.",
+    "tags": ["work"]
+  },
+  {
+    "id": 5,
+    "turkish": "Ayağını yorganına göre uzat.",
+    "literal": "Stretch your legs according to your quilt.",
+    "english_equivalent": "Cut your coat according to your cloth.",
+    "meaning": "Live within your means.",
+    "tags": ["money", "wisdom"]
+  },
+  {
+    "id": 6,
+    "turkish": "Bir elin nesi var, iki elin sesi var.",
+    "literal": "What can one hand do? Two hands make a sound.",
+    "english_equivalent": "Two heads are better than one.",
+    "meaning": "People achieve more when they work together.",
+    "tags": ["cooperation"]
+  },
+  {
+    "id": 7,
+    "turkish": "Gülü seven dikenine katlanır.",
+    "literal": "One who loves the rose puts up with its thorns.",
+    "english_equivalent": "No rose without a thorn.",
+    "meaning": "Anything worth having comes with some difficulties.",
+    "tags": ["patience", "love"]
+  },
+  {
+    "id": 8,
+    "turkish": "Ağaç yaşken eğilir.",
+    "literal": "A tree is bent while it is young.",
+    "english_equivalent": "Best to bend while it is a twig.",
+    "meaning": "Habits and character are most easily shaped in childhood.",
+    "tags": ["education", "wisdom"]
+  },
+  {
+    "id": 9,
+    "turkish": "Dost kara günde belli olur.",
+    "literal": "A friend shows himself on a dark day.",
+    "english_equivalent": "A friend in need is a friend indeed.",
+    "meaning": "True friends are revealed in difficult times.",
+    "tags": ["friendship"]
+  },
+  {
+    "id": 10,
+    "turkish": "Üzüm üzüme baka baka kararır.",
+    "literal": "Grapes darken by looking at one another.",
+    "english_equivalent": "He that lies down with dogs shall rise up with fleas.",
+    "meaning": "People are influenced by the company they keep.",
+    "tags": ["friendship", "wisdom"]
+  },
+  {
+    "id": 11,
+    "turkish": "Sütten ağzı yanan yoğurdu üfleyerek yer.",
+    "literal": "One whose mouth was burnt by milk blows on yoghurt before eating it.",
+    "english_equivalent": "Once bitten, twice shy.",
+    "meaning": "A bad experience makes people overly cautious.",
+    "tags": ["experience"]
+  },
+  {
+    "id": 12,
+    "turkish": "İşleyen demir ışıldar.",
+    "literal": "Iron that is used shines.",
+    "english_equivalent": "Use it or lose it.",
+    "meaning": "Skills and abilities stay sharp only when they are practised.",
+    "tags": ["work", "education"]
+  },
+  {
+    "id": 13,
+    "turkish": "Söz gümüşse sükût altındır.",
+    "literal": "If speech is silver, silence is gold.",
+    "english_equivalent": "Speech is silver, silence is golden.",
+    "meaning": "It is often wiser to stay silent than to speak.",
+    "tags": ["wisdom"]
+  },
+  {
+    "id": 14,
+    "turkish": "Her yiğidin bir yoğurt yiyişi vardır.",
+    "literal": "Every brave man has his own way of eating yoghurt.",
+    "english_equivalent": "Different strokes for different folks.",
+    "meaning": "Everyone has their own way of doing things.",
+    "tags": ["wisdom"]
+  },
+  {
+    "id": 15,
+    "turkish": "Ak akçe kara gün içindir.",
+    "literal": "White coins are for dark days.",
+    "english_equivalent": "Save for a rainy day.",
+    "meaning": "Money should be saved for times of need.",
+    "tags": ["money"]
+  },
+  {
+    "id": 16,
+    "turkish": "Taşıma su ile değirmen dönmez.",
+    "literal": "A mill cannot be turned with carried water.",
+    "english_equivalent": null,
+    "meaning": "A lasting result cannot be built on borrowed or temporary resources.",
+    "tags": ["work", "wisdom"]
+  },
+  {
+    "id": 17,
+    "turkish": "Komşu komşunun külüne muhtaçtır.",
+    "literal": "A neighbour needs even the ashes of his neighbour.",
+    "english_equivalent": "No man is an island.",
+    "meaning": "Everyone eventually needs the help of others.",
+    "tags": ["cooperation"]
+  },
+  {
+    "id": 18,
+    "turkish": "Ne ekersen onu biçersin.",
+    "literal": "Whatever you sow, you reap.",
+    "english_equivalent": "You reap what you sow.",
+    "meaning": "Your actions determine the results you receive.",
+    "tags": ["work", "wisdom"]
+  },
+  {
+    "id": 19,
+    "turkish": "Görünen köy kılavuz istemez.",
+    "literal": "A village that can be seen needs no guide.",
+    "english_equivalent": null,
+    "meaning": "Something obvious does not need to be explained or proven.",
+    "tags": ["wisdom"]
+  },
+  {
+    "id": 20,
+    "turkish": "Bin bilsen de bir bilene danış.",
+    "literal": "Even if you know a thousand things, consult someone who knows.",
+    "english_equivalent": null,
+    "meaning": "No matter how knowledgeable you are, seeking advice is valuable.",
+    "tags": ["wisdom", "education"]
+  },
+  {
+    "id": 21,
+    "turkish": "Balık baştan kokar.",
+    "literal": "A fish starts to stink from the head.",
+    "english_equivalent": "A fish rots from the head down.",
+    "meaning": "Problems in an organisation usually start with its leadership.",
+    "tags": ["work"]
+  },
+  {
+    "id": 22,
+    "turkish": "Mum dibine ışık vermez.",
+    "literal": "A candle does not shed light on its own base.",
+    "english_equivalent": "The shoemaker's children go barefoot.",
+    "meaning": "People often fail to help those closest to them.",
+    "tags": ["wisdom"]
+  },
+  {
+    "id": 23,
+    "turkish": "Her işte bir hayır vardır.",
+    "literal": "There is some good in everything.",
+    "english_equivalent": "Every cloud has a silver lining.",
+    "meaning": "Even bad situations can have positive outcomes.",
+    "tags": ["patience"]
+  },
+  {
+    "id": 24,
+    "turkish": "Ateş olmayan yerden duman çıkmaz.",
+    "literal": "Smoke does not rise where there is no fire.",
+    "english_equivalent": "There is no smoke without fire.",
+    "meaning": "Rumours usually have some basis in truth.",
+    "tags": ["wisdom"]
+  },
+  {
+    "id": 25,
+    "turkish": "Bir musibet bin nasihatten iyidir.",
+    "literal": "One misfortune is better than a thousand pieces of advice.",
+    "english_equivalent": "Experience is the best teacher.",
+    "meaning": "People learn more from a bad experience than from advice.",
+    "tags": ["experience", "education"]
+  },
+  {
+    "id": 26,
+    "turkish": "Keskin sirke küpüne zarar.",
+    "literal": "Sharp vinegar harms its own jar.",
+    "english_equivalent": null,
+    "meaning": "Anger harms the angry person more than anyone else.",
+    "tags": ["wisdom", "patience"]
+  },
+  {
+    "id": 27,
+    "turkish": "Dereyi görmeden paçaları sıvama.",
+    "literal": "Do not roll up your trousers before you see the stream.",
+    "english_equivalent": "Don't cross the bridge until you come to it.",
+    "meaning": "Do not act on a situation before it actually happens.",
+    "tags": ["patience", "wisdom"]
+  },
+  {
+    "id": 28,
+    "turkish": "Sabreden derviş muradına ermiş.",
+    "literal": "The dervish who was patient reached his wish.",
+    "english_equivalent": "Good things come to those who wait.",
+    "meaning": "Patience is eventually rewarded.",
+    "tags": ["patience"]
+  },
+  {
+    "id": 29,
+    "turkish": "Eski dost düşman olmaz.",
+    "literal": "An old friend does not become an enemy.",
+    "english_equivalent": null,
+    "meaning": "Long-standing friendships endure disagreements.",
+    "tags": ["friendship"]
+  },
+  {
+    "id": 30,
+    "turkish": "Az veren candan, çok veren maldan.",
+    "literal": "One who gives little gives from the heart; one who gives much gives from wealth.",
+    "english_equivalent": null,
+    "meaning": "The value of a gift lies in the sincerity behind it, not its size.",
+    "tags": ["love", "money"]
+  }
+]

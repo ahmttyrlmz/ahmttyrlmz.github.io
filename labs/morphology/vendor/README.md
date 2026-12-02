@@ -1,0 +1,3 @@
+# Bundled engine
+
+The source is copied without modification from [Turkish Suffix Engine](https://github.com/ahmttyrlmz/turkish-suffix-engine/tree/fdd1d33a225d98e9b87b0bdf6b624c78e4924abc/src/turkish_suffix), commit `fdd1d33a225d98e9b87b0bdf6b624c78e4924abc`. The original MIT license is included. Pinning the source makes the playground reproducible and avoids pulling arbitrary code from a moving branch at runtime. Pyodide 0.27.7 is loaded from a CDN. To update, copy the four Python source files and the license from a reviewed upstream commit, then rerun the integration tests.
