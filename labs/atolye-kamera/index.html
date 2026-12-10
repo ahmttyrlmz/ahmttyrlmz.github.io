@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atölye Kamerası · Ahmet Yorulmaz</title>
+<meta name="description" content="Örnek atölye videosunda beş Türkçe güvenlik anonsunu dinleyin.">
+<link rel="icon" href="../../rose.svg"><link rel="stylesheet" href="../../portfolio.css">
+<style>
+main{padding-block:clamp(32px,6vw,72px)} h1{font-size:clamp(2.4rem,6vw,4rem);margin:14px 0 10px;letter-spacing:-.05em}
+.intro-copy{max-width:68ch;line-height:1.6;margin:0 0 24px;color:#495361}
+.viewer{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(200px,1fr);align-items:start;gap:24px}
+video{display:block;width:100%;border-radius:12px;background:#11272d;aspect-ratio:720/404}
+aside h2{font-size:1.1rem;margin:0 0 8px} .chapters{display:grid;gap:4px}
+.chapters button{font:inherit;color:#203136;text-align:left;cursor:pointer;padding:10px 14px;min-height:44px;background:white;border:1px solid #ced7d4;border-radius:7px}
+.chapters button[aria-current=true]{background:#153337;color:white}.time{font:0.85em monospace;margin-right:12px}
+#status{color:#4b5558}button:focus-visible{outline:3px solid #bd7220;outline-offset:2px}
+@media(max-width:700px){.viewer{grid-template-columns:1fr}.chapters{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
+</style></head><body>
+<header class="topbar"><nav class="top-nav shell" aria-label="Gezinme"><a class="brand" href="../../"><img src="../../rose.svg" alt="" width="34" height="34"><span>AHMET YORULMAZ</span></a><div class="nav-links"><a href="../../projects.html">Projeler</a><a href="https://github.com/ahmttyrlmz/atolye-kamera">GitHub</a></div></nav></header>
+<main class="shell"><h1>Atölye Kamerası</h1>
+<p class="intro-copy">Videoyu oynat veya dinlemek istediğin uyarıyı seç. Bu 40 saniyelik animasyonda uygulamanın Türkçe anonsları örnek olaylara önceden eşlendi. Kamera izni gerekmez.</p>
+<div class="viewer"><div><video id="clip" controls playsinline preload="metadata" poster="poster.webp" aria-label="Beş güvenlik uyarısının sesli atölye canlandırması"><source src="ornek.mp4" type="video/mp4"><track kind="captions" src="uyarilar.vtt" srclang="tr" label="Türkçe"><a href="ornek.mp4">Örnek videoyu indir</a></video><p id="status" role="status"></p></div>
+<aside aria-label="Video bölümleri"><h2>Uyarıyı dinle</h2><div class="chapters">
+<button data-start="3"><span class="time">00:03</span>Kask</button>
+<button data-start="11"><span class="time">00:11</span>Koruyucu gözlük</button>
+<button data-start="19"><span class="time">00:19</span>Eldiven</button>
+<button data-start="27"><span class="time">00:27</span>İş önlüğü</button>
+<button data-start="35"><span class="time">00:35</span>Kablo hasarı</button>
+</div></aside></div></main>
+<script>
+const video = document.querySelector('video');
+const buttons = Array.from(document.querySelectorAll('[data-start]'));
+const status = document.querySelector('#status');
+for (const button of buttons) {
+  button.addEventListener('click', async () => {
+    try {
+      video.currentTime = Number(button.dataset.start);
+      video.muted = false;
+      if (video.volume === 0) video.volume = 1;
+      await video.play();
+      status.textContent = '';
+    } catch {
+      status.textContent = 'Başlatmak için videodaki oynat düğmesine dokun.';
+    }
+  });
+}
+video.addEventListener('timeupdate', () => {
+  for (const [i, button] of buttons.entries()) {
+    button.setAttribute('aria-current', String(Math.floor(video.currentTime / 8) === i));
+  }
+});
+video.addEventListener('error', () => { status.textContent = 'Örnek video yüklenemedi. Sayfayı yenileyip tekrar dene.'; });
+</script></body></html>

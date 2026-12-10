@@ -9,10 +9,11 @@ def clean(value):
 def card(p):
     accent=p.get('accent','')
     cls='project-card'+(' featured' if p.get('featured') else '')+(' ledger' if accent=='ledger' else '')
+    license_link = f' · <a href="{clean(p["source"])}/blob/main/LICENSE">License</a>' if p.get("license_link", True) else ""
     return f'''<article class="{cls}" data-field="{clean(p['category'])}">
 <div class="project-preview {clean(accent)}" aria-label="Illustrative example, not a screenshot"><span class="preview-label">{'MOBILE APPLICATION' if p.get('featured') else 'EXAMPLE FLOW'}</span><code>{clean(p['example'])}</code><strong>{clean(p['result'])}</strong></div>
 <p class="eyebrow">{clean(p['category'])}</p><h2>{clean(p['title'])}</h2><p class="description">{clean(p['description'])}</p><span class="kind">{clean(p['kind'])}</span><div class="tech-stack">{clean(p['stack'])}</div>
-<details class="project-details"><summary>Inside the project</summary><p>{clean(p['details'])}</p><a href="{clean(p['source'])}/actions">Tests &amp; checks</a> · <a href="{clean(p['source'])}/blob/main/LICENSE">License</a></details>
+<details class="project-details"><summary>Inside the project</summary><p>{clean(p['details'])}</p><a href="{clean(p['source'])}/actions">Tests &amp; checks</a>{license_link}</details>
 <div class="project-actions"><a class="button primary" href="{clean(p['demo'])}">{'Open app' if p.get('featured') else 'Open demo'}</a><a href="{clean(p['source'])}">Source code</a></div></article>'''
 categories=list(dict.fromkeys(p['category'] for p in projects))
 options=''.join(f'<option>{clean(c)}</option>' for c in categories)

@@ -28,6 +28,19 @@
     "featured": true
   },
   {
+    "category": "Computer vision",
+    "title": "Atölye Kamerası",
+    "description": "Play an illustrated workshop clip and hear five Turkish safety alerts. Jump to any incident without connecting a camera.",
+    "kind": "Narrated video demo",
+    "stack": "Python · YOLO · EfficientAD",
+    "demo": "labs/atolye-kamera/",
+    "source": "https://github.com/ahmttyrlmz/atolye-kamera",
+    "example": "Observe a missing hard hat",
+    "result": "“Lütfen kaskınızı takın.”",
+    "details": "The desktop app monitors protective equipment and visible cable anomalies. This browser demo replays five scripted events using the app’s original audio.",
+    "license_link": false
+  },
+  {
     "category": "Language & NLP",
     "title": "Turkish Suffix Engine",
     "description": "Rule-based inflection with explainable vowel harmony and consonant changes.",
